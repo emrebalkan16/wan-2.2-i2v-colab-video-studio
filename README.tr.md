@@ -14,6 +14,10 @@ Telefonunuzdan bir fotoğraf seçin, hareketi anlatın ve kısa bir MP4 video al
   <img src="./docs/flow-tr.svg" width="280" alt="Fotoğraf ve açıklama · ngrok · FastAPI · Wan 2.2 I2V-A14B · BF16 · FFmpeg · H.264 · MP4 · 16 fps">
 </p>
 
+[![Örnek: İstanbul'da bir çatı terasındaki iki kişinin fotoğrafından üretilen 5 saniyelik video](./docs/sample.jpg)](https://kelebek16.github.io/#video)
+
+*[Örnek videoyu izleyin](https://kelebek16.github.io/#video): yapay zekâyla üretilmiş tek bir fotoğraftan 480p, 5 saniye. RTX PRO 6000 Blackwell üzerinde 7 dk 43 sn'de üretildi. Kişiler gerçek değildir.*
+
 > Yalnızca size ait veya kullanma izniniz olan fotoğrafları kullanın. Gerçek kişileri yer almadıkları durumlarda göstermeyin. Videoların yapay zekâyla üretildiğini belirtin. Fotoğraflar ve açıklamalar ngrok üzerinden Colab oturumunuza iletilir.
 
 ## Hızlı başlangıç
@@ -79,8 +83,9 @@ Path("output.mp4").write_bytes(r.content)
 ## Sınırlar ve sorun giderme
 
 - Fotoğraf: JPEG, PNG veya WEBP, en fazla 15 MB, kısa kenarı en az 256 piksel, en-boy oranı en fazla 2,5:1. Telefonun döndürme bilgisi (EXIF) uygulanır. Açıklama 1–800 karakter olabilir.
-- Çıktı: 16 fps'te 3 saniye (49 kare), 5 saniye (81 kare) veya 8 saniye (129 kare), H.264 MP4. Wan 2.2 81 karelik kliplerle eğitildiği için 8 saniye deneyseldir: hareket tekrarlanabilir veya kalite düşebilir, süre de 5 saniyenin kabaca iki katıdır. `shape` değeri `16:9` (varsayılan), `9:16` veya `auto` olabilir. 16:9 ve 9:16 seçeneklerinde fotoğraf ortadan kırpılarak Wan 2.2'nin eğitildiği 832×480 veya 1280×720 boyutuna (dikeyde 480×832 veya 720×1280) getirilir. `auto` fotoğrafın oranını korur, piksel alanı yaklaşık aynı kalır ve 16'nın katlarına yuvarlanır. 40 adım, 3,5 rehberlik değeri ve resmi negatif açıklama kullanılır.
-- Tek GPU çalışanı aynı anda bir video üretir. En fazla 4 iş çalışabilir veya sırada bekleyebilir. Her tarayıcı oturumu veya API anahtarı için bir iş kabul edilir. HTTP 429 alırsanız iş bittikten sonra tekrar deneyin. 720p, 480p'den belirgin şekilde uzun sürer.
+- Çıktı: 16 fps'te 3 saniye (49 kare), 5 saniye (81 kare) veya 8 saniye (129 kare), H.264 MP4. Wan 2.2 81 karelik kliplerle eğitildiği için 8 saniye deneyseldir: hareket tekrarlanabilir veya kalite düşebilir. `shape` değeri `16:9` (varsayılan), `9:16` veya `auto` olabilir. 16:9 ve 9:16 seçeneklerinde fotoğraf ortadan kırpılarak Wan 2.2'nin eğitildiği 832×480 veya 1280×720 boyutuna (dikeyde 480×832 veya 720×1280) getirilir. `auto` fotoğrafın oranını korur, piksel alanı yaklaşık aynı kalır ve 16'nın katlarına yuvarlanır. 40 adım, 3,5 rehberlik değeri ve resmi negatif açıklama kullanılır.
+- RTX PRO 6000 Blackwell (96 GB) üzerinde 480p ve 40 adımla ölçülen süreler: 5 saniye 7 dk 43 sn (adım başına yaklaşık 11,5 sn), 8 saniye 15 dk 7 sn (adım başına yaklaşık 22,7 sn). 720p belirgin şekilde daha uzun sürer.
+- Tek GPU çalışanı aynı anda bir video üretir. En fazla 4 iş çalışabilir veya sırada bekleyebilir. Her tarayıcı oturumu veya API anahtarı için bir iş kabul edilir. HTTP 429 alırsanız iş bittikten sonra tekrar deneyin.
 - Biten videolar 30 dakika boyunca indirilebilir. Son 8 sonuç bellekte tutulur. Tarayıcı oturumu 6 saat sürer.
 - Başlatma başarısız olursa `logs()` çıktısını okuyun. Boş GPU belleğini ve diski 2. adımda kontrol edin. Model ve kütüphane sürümleri sabittir: Diffusers 0.43.0, Transformers 5.27.1 ve CUDA 12.8 ile PyTorch 2.11.0.
 

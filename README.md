@@ -14,6 +14,10 @@ Pick a photo on your phone, describe the motion and get a short MP4. The Turkish
   <img src="./docs/flow-en.svg" width="280" alt="Photo and prompt · ngrok · FastAPI · Wan 2.2 I2V-A14B · BF16 · FFmpeg · H.264 · MP4 · 16 fps">
 </p>
 
+[![Sample: a still photo of two people on an Istanbul rooftop turned into a 5-second clip](./docs/sample.jpg)](https://kelebek16.github.io/#video)
+
+*[Watch the sample](https://kelebek16.github.io/#video): one AI-generated photo, 5 seconds at 480p, rendered in 7 min 43 s on an RTX PRO 6000 Blackwell. The people are not real.*
+
 > Use only photos you own or have permission to use. Do not depict real people in situations they did not take part in. Label the videos as AI-generated. Photos and prompts travel through ngrok to your Colab runtime.
 
 ## Quick start
@@ -79,8 +83,9 @@ Optional fields: `seed` (0–2147483647) repeats a result. `DELETE /v1/jobs/{id}
 ## Limits and troubleshooting
 
 - Photos: JPEG, PNG or WEBP, up to 15 MB, at least 256 px on the short side and an aspect ratio up to 2.5:1. Phone rotation (EXIF) is applied. The prompt is 1–800 characters.
-- Output: 3 seconds (49 frames), 5 seconds (81 frames) or 8 seconds (129 frames) at 16 fps, H.264 MP4. Wan 2.2 was trained on 81-frame clips, so 8 seconds is experimental: motion may repeat or quality may drop, and it takes roughly twice as long as 5 seconds. `shape` is `16:9` (default), `9:16` or `auto`. 16:9 and 9:16 crop the photo from the center to 832×480 or 1280×720 (portrait: 480×832 or 720×1280), the sizes Wan 2.2 was trained on. `auto` keeps the photo's aspect ratio at about the same pixel area, rounded to multiples of 16. 40 steps, guidance 3.5 and the official negative prompt are used.
-- One GPU worker renders one video at a time. Up to 4 jobs can be active or queued, and each browser session or API key can have one. Retry after completion if you receive HTTP 429. 720p takes considerably longer than 480p.
+- Output: 3 seconds (49 frames), 5 seconds (81 frames) or 8 seconds (129 frames) at 16 fps, H.264 MP4. Wan 2.2 was trained on 81-frame clips, so 8 seconds is experimental: motion may repeat or quality may drop. `shape` is `16:9` (default), `9:16` or `auto`. 16:9 and 9:16 crop the photo from the center to 832×480 or 1280×720 (portrait: 480×832 or 720×1280), the sizes Wan 2.2 was trained on. `auto` keeps the photo's aspect ratio at about the same pixel area, rounded to multiples of 16. 40 steps, guidance 3.5 and the official negative prompt are used.
+- Measured on an RTX PRO 6000 Blackwell (96 GB) at 480p with 40 steps: 5 seconds in 7 min 43 s (about 11.5 s per step) and 8 seconds in 15 min 7 s (about 22.7 s per step). 720p takes considerably longer.
+- One GPU worker renders one video at a time. Up to 4 jobs can be active or queued, and each browser session or API key can have one. Retry after completion if you receive HTTP 429.
 - Finished videos can be downloaded for 30 minutes. The last 8 results are kept in memory. Browser sessions last 6 hours.
 - If startup fails, read `logs()`. Check free VRAM and disk in step 2. The model and libraries are pinned: Diffusers 0.43.0, Transformers 5.27.1 and PyTorch 2.11.0 with CUDA 12.8.
 
