@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+.ipynb_checkpoints/
+__pycache__/
+*.log
+*.mp4
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.safetensors
