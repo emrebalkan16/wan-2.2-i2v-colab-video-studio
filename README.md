@@ -3,9 +3,10 @@
 # Wan 2.2 I2V-A14B · Video Studio
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Kelebek16/wan-2.2-i2v-colab-video-studio/blob/main/wan_video_studio.ipynb)
-![Python](https://img.shields.io/badge/Python-3.12-3776AB)
-![Diffusers](https://img.shields.io/badge/Diffusers-BF16-2F5BD3)
-![Video](https://img.shields.io/badge/Video-MP4%20%C2%B7%2016%20fps-1E293B)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB)
+![Engine Diffusers](https://img.shields.io/badge/Engine-Diffusers-087F8C)
+![Weights BF16](https://img.shields.io/badge/Weights-BF16-6750cc)
+![Video MP4 · 16 fps](https://img.shields.io/badge/Video-MP4%20%C2%B7%2016%20fps-A43421)
 
 Pick a photo on your phone, describe the motion and get a short MP4. The Turkish web interface runs [Wan2.2-I2V-A14B](https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B-Diffusers) on your Colab GPU with Diffusers.
 
