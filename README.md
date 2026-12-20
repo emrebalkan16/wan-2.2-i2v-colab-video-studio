@@ -30,7 +30,7 @@ Pick a photo on your phone, describe the motion and get a short MP4. The Turkish
 | HF_TOKEN | Optional [Hugging Face token](https://huggingface.co/settings/tokens) for faster downloads |
 
 4. Select **Run all** with STOP disabled. Step 4 downloads the model and prints progress. Step 8 renders a 3-second 480p test video. Step 9 opens HTTPS and displays a QR code. Keep the runtime connected.
-5. Scan the code and sign in. Choose a photo, describe the motion, pick 3 or 5 seconds and 480p or 720p, then confirm permission. The page shows progress and the remaining time. If you reload the page or switch back to the tab, it continues following the job. Closing the tab loses the progress view, but the job keeps running on the server.
+5. Scan the code and sign in. Choose a photo, describe the motion, pick 3, 5 or 8 seconds, 480p or 720p and the shape (16:9 landscape, 9:16 portrait or as in the photo), then confirm permission. The page shows progress and the remaining time. If you reload the page or switch back to the tab, it continues following the job. Closing the tab loses the progress view, but the job keeps running on the server.
 
 Describe motion and camera movement rather than the scene, for example "The camera slowly pushes in while her hair moves in the wind." The model was trained mainly with English and Chinese prompts.
 
@@ -55,7 +55,7 @@ with open("photo.jpg", "rb") as image:
     r = requests.post(base + "/v1/video/generate", headers=headers, timeout=120,
         files={"image": image},
         data={"prompt": "The camera slowly pushes in while the leaves sway in the wind.",
-              "quality": "480p", "seconds": "5", "consent": "yes"})
+              "quality": "480p", "seconds": "5", "shape": "16:9", "consent": "yes"})
 r.raise_for_status()
 job = base + "/v1/jobs/" + r.json()["id"]
 while True:
@@ -78,7 +78,7 @@ Optional fields: `seed` (0–2147483647) repeats a result. `DELETE /v1/jobs/{id}
 ## Limits and troubleshooting
 
 - Photos: JPEG, PNG or WEBP, up to 15 MB, at least 256 px on the short side and an aspect ratio up to 2.5:1. Phone rotation (EXIF) is applied. The prompt is 1–800 characters.
-- Output: 3 seconds (49 frames) or 5 seconds (81 frames) at 16 fps, H.264 MP4. The size follows the photo's aspect ratio: about 480×832 pixels for 480p and 720×1280 for 720p, rounded to multiples of 16. 40 steps, guidance 3.5 and the official negative prompt are used.
+- Output: 3 seconds (49 frames), 5 seconds (81 frames) or 8 seconds (129 frames) at 16 fps, H.264 MP4. Wan 2.2 was trained on 81-frame clips, so 8 seconds is experimental: motion may repeat or quality may drop, and it takes roughly twice as long as 5 seconds. `shape` is `16:9` (default), `9:16` or `auto`. 16:9 and 9:16 crop the photo from the center to 832×480 or 1280×720 (portrait: 480×832 or 720×1280), the sizes Wan 2.2 was trained on. `auto` keeps the photo's aspect ratio at about the same pixel area, rounded to multiples of 16. 40 steps, guidance 3.5 and the official negative prompt are used.
 - One GPU worker renders one video at a time. Up to 4 jobs can be active or queued, and each browser session or API key can have one. Retry after completion if you receive HTTP 429. 720p takes considerably longer than 480p.
 - Finished videos can be downloaded for 30 minutes. The last 8 results are kept in memory. Browser sessions last 6 hours.
 - If startup fails, read `logs()`. Check free VRAM and disk in step 2. The model and libraries are pinned: Diffusers 0.43.0, Transformers 5.27.1 and PyTorch 2.11.0 with CUDA 12.8.

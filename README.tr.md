@@ -30,7 +30,7 @@ Telefonunuzdan bir fotoğraf seçin, hareketi anlatın ve kısa bir MP4 video al
 | HF_TOKEN | Daha hızlı indirme için isteğe bağlı [Hugging Face anahtarı](https://huggingface.co/settings/tokens) |
 
 4. STOP kapalıyken **Tümünü çalıştır** seçeneğini kullanın. 4. adım modeli indirir ve ilerlemeyi yazdırır. 8. adım 480p, 3 saniyelik bir deneme videosu üretir. 9. adım HTTPS tünelini açıp QR kodunu gösterir. Oturumu açık tutun.
-5. QR kodunu tarayıp giriş yapın. Fotoğraf seçin, hareketi anlatın, 3 veya 5 saniye ile 480p veya 720p seçip izni onaylayın. Sayfa ilerlemeyi ve kalan süreyi gösterir. Sayfayı yenilerseniz veya sekmeye geri dönerseniz iş takibi devam eder. Sekmeyi kapatırsanız ilerleme ekranı kaybolur ama iş sunucuda çalışmaya devam eder.
+5. QR kodunu tarayıp giriş yapın. Fotoğraf seçin, hareketi anlatın, 3, 5 veya 8 saniye, 480p veya 720p ve oranı (16:9 yatay, 9:16 dikey veya fotoğraftaki gibi) seçip izni onaylayın. Sayfa ilerlemeyi ve kalan süreyi gösterir. Sayfayı yenilerseniz veya sekmeye geri dönerseniz iş takibi devam eder. Sekmeyi kapatırsanız ilerleme ekranı kaybolur ama iş sunucuda çalışmaya devam eder.
 
 Sahneyi değil hareketi ve kamerayı anlatın. Örnek: "The camera slowly pushes in while her hair moves in the wind." Model ağırlıklı olarak İngilizce ve Çince açıklamalarla eğitilmiştir.
 
@@ -55,7 +55,7 @@ with open("photo.jpg", "rb") as image:
     r = requests.post(base + "/v1/video/generate", headers=headers, timeout=120,
         files={"image": image},
         data={"prompt": "The camera slowly pushes in while the leaves sway in the wind.",
-              "quality": "480p", "seconds": "5", "consent": "yes"})
+              "quality": "480p", "seconds": "5", "shape": "16:9", "consent": "yes"})
 r.raise_for_status()
 job = base + "/v1/jobs/" + r.json()["id"]
 while True:
@@ -78,7 +78,7 @@ Path("output.mp4").write_bytes(r.content)
 ## Sınırlar ve sorun giderme
 
 - Fotoğraf: JPEG, PNG veya WEBP, en fazla 15 MB, kısa kenarı en az 256 piksel, en-boy oranı en fazla 2,5:1. Telefonun döndürme bilgisi (EXIF) uygulanır. Açıklama 1–800 karakter olabilir.
-- Çıktı: 16 fps'te 3 saniye (49 kare) veya 5 saniye (81 kare), H.264 MP4. Boyut fotoğrafın oranına göre belirlenir: 480p'de yaklaşık 480×832, 720p'de 720×1280 piksel alan, 16'nın katlarına yuvarlanır. 40 adım, 3,5 rehberlik değeri ve resmi negatif açıklama kullanılır.
+- Çıktı: 16 fps'te 3 saniye (49 kare), 5 saniye (81 kare) veya 8 saniye (129 kare), H.264 MP4. Wan 2.2 81 karelik kliplerle eğitildiği için 8 saniye deneyseldir: hareket tekrarlanabilir veya kalite düşebilir, süre de 5 saniyenin kabaca iki katıdır. `shape` değeri `16:9` (varsayılan), `9:16` veya `auto` olabilir. 16:9 ve 9:16 seçeneklerinde fotoğraf ortadan kırpılarak Wan 2.2'nin eğitildiği 832×480 veya 1280×720 boyutuna (dikeyde 480×832 veya 720×1280) getirilir. `auto` fotoğrafın oranını korur, piksel alanı yaklaşık aynı kalır ve 16'nın katlarına yuvarlanır. 40 adım, 3,5 rehberlik değeri ve resmi negatif açıklama kullanılır.
 - Tek GPU çalışanı aynı anda bir video üretir. En fazla 4 iş çalışabilir veya sırada bekleyebilir. Her tarayıcı oturumu veya API anahtarı için bir iş kabul edilir. HTTP 429 alırsanız iş bittikten sonra tekrar deneyin. 720p, 480p'den belirgin şekilde uzun sürer.
 - Biten videolar 30 dakika boyunca indirilebilir. Son 8 sonuç bellekte tutulur. Tarayıcı oturumu 6 saat sürer.
 - Başlatma başarısız olursa `logs()` çıktısını okuyun. Boş GPU belleğini ve diski 2. adımda kontrol edin. Model ve kütüphane sürümleri sabittir: Diffusers 0.43.0, Transformers 5.27.1 ve CUDA 12.8 ile PyTorch 2.11.0.
