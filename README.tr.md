@@ -16,7 +16,7 @@ Telefonunuzdan bir fotoğraf seçin, hareketi anlatın ve kısa bir MP4 video al
 
 [![Örnek: İstanbul'da bir çatı terasındaki iki kişinin fotoğrafından üretilen 5 saniyelik video](./docs/sample.jpg)](https://kelebek16.github.io/#video)
 
-*[Örnek videoyu izleyin](https://kelebek16.github.io/#video): yapay zekâyla üretilmiş tek bir fotoğraftan 480p, 5 saniye. RTX PRO 6000 Blackwell üzerinde 7 dk 43 sn'de üretildi. Kişiler gerçek değildir.*
+*[Örnek videoları izleyin](https://kelebek16.github.io/#video): yapay zekâyla üretilmiş iki fotoğraftan, İstanbul'da bir çatı terası ve Kapadokya'da gün doğumu, 480p'de 5'er saniye. Her biri RTX PRO 6000 Blackwell üzerinde yaklaşık 7 dk 43 sn'de üretildi. Kişiler gerçek değildir.*
 
 > Yalnızca size ait veya kullanma izniniz olan fotoğrafları kullanın. Gerçek kişileri yer almadıkları durumlarda göstermeyin. Videoların yapay zekâyla üretildiğini belirtin. Fotoğraflar ve açıklamalar ngrok üzerinden Colab oturumunuza iletilir.
 

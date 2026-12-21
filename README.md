@@ -16,7 +16,7 @@ Pick a photo on your phone, describe the motion and get a short MP4. The Turkish
 
 [![Sample: a still photo of two people on an Istanbul rooftop turned into a 5-second clip](./docs/sample.jpg)](https://kelebek16.github.io/#video)
 
-*[Watch the sample](https://kelebek16.github.io/#video): one AI-generated photo, 5 seconds at 480p, rendered in 7 min 43 s on an RTX PRO 6000 Blackwell. The people are not real.*
+*[Watch the samples](https://kelebek16.github.io/#video): two AI-generated photos, an Istanbul rooftop and a sunrise over Cappadocia, each turned into 5 seconds at 480p in about 7 min 43 s on an RTX PRO 6000 Blackwell. The people are not real.*
 
 > Use only photos you own or have permission to use. Do not depict real people in situations they did not take part in. Label the videos as AI-generated. Photos and prompts travel through ngrok to your Colab runtime.
 
