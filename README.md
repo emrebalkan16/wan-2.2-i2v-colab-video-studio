@@ -2,7 +2,7 @@
 
 # Wan 2.2 I2V-A14B · Video Studio
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Kelebek16/wan-2.2-i2v-colab-video-studio/blob/main/wan_video_studio.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/emrebalkan16/wan-2.2-i2v-colab-video-studio/blob/main/wan_video_studio.ipynb)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB)
 ![Engine Diffusers](https://img.shields.io/badge/Engine-Diffusers-087F8C)
 ![Weights BF16](https://img.shields.io/badge/Weights-BF16-6750cc)
@@ -14,9 +14,9 @@ Pick a photo on your phone, describe the motion and get a short MP4. The Turkish
   <img src="./docs/flow-en.svg" width="280" alt="Photo and prompt · ngrok · FastAPI · Wan 2.2 I2V-A14B · BF16 · FFmpeg · H.264 · MP4 · 16 fps">
 </p>
 
-[![Sample: a still photo of two people on an Istanbul rooftop turned into a 5-second clip](./docs/sample.jpg)](https://kelebek16.github.io/#video)
+[![Sample: a still photo of two people on an Istanbul rooftop turned into a 5-second clip](./docs/sample.jpg)](https://emrebalkan16.github.io/#video)
 
-*[Watch the samples](https://kelebek16.github.io/#video): two AI-generated photos, an Istanbul rooftop and a sunrise over Cappadocia, each turned into 5 seconds at 480p in about 7 min 43 s on an RTX PRO 6000 Blackwell. The people are not real.*
+*[Watch the samples](https://emrebalkan16.github.io/#video): two AI-generated photos, an Istanbul rooftop and a sunrise over Cappadocia, each turned into 5 seconds at 480p in about 7 min 43 s on an RTX PRO 6000 Blackwell. The people are not real.*
 
 > Use only photos you own or have permission to use. Do not depict real people in situations they did not take part in. Label the videos as AI-generated. Photos and prompts travel through ngrok to your Colab runtime.
 

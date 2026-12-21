@@ -2,7 +2,7 @@
 
 # Wan 2.2 I2V-A14B · Video Studio
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Kelebek16/wan-2.2-i2v-colab-video-studio/blob/main/wan_video_studio.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/emrebalkan16/wan-2.2-i2v-colab-video-studio/blob/main/wan_video_studio.ipynb)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB)
 ![Motor Diffusers](https://img.shields.io/badge/Motor-Diffusers-087F8C)
 ![Ağırlıklar BF16](https://img.shields.io/badge/A%C4%9F%C4%B1rl%C4%B1klar-BF16-6750cc)
@@ -14,9 +14,9 @@ Telefonunuzdan bir fotoğraf seçin, hareketi anlatın ve kısa bir MP4 video al
   <img src="./docs/flow-tr.svg" width="280" alt="Fotoğraf ve açıklama · ngrok · FastAPI · Wan 2.2 I2V-A14B · BF16 · FFmpeg · H.264 · MP4 · 16 fps">
 </p>
 
-[![Örnek: İstanbul'da bir çatı terasındaki iki kişinin fotoğrafından üretilen 5 saniyelik video](./docs/sample.jpg)](https://kelebek16.github.io/#video)
+[![Örnek: İstanbul'da bir çatı terasındaki iki kişinin fotoğrafından üretilen 5 saniyelik video](./docs/sample.jpg)](https://emrebalkan16.github.io/#video)
 
-*[Örnek videoları izleyin](https://kelebek16.github.io/#video): yapay zekâyla üretilmiş iki fotoğraftan, İstanbul'da bir çatı terası ve Kapadokya'da gün doğumu, 480p'de 5'er saniye. Her biri RTX PRO 6000 Blackwell üzerinde yaklaşık 7 dk 43 sn'de üretildi. Kişiler gerçek değildir.*
+*[Örnek videoları izleyin](https://emrebalkan16.github.io/#video): yapay zekâyla üretilmiş iki fotoğraftan, İstanbul'da bir çatı terası ve Kapadokya'da gün doğumu, 480p'de 5'er saniye. Her biri RTX PRO 6000 Blackwell üzerinde yaklaşık 7 dk 43 sn'de üretildi. Kişiler gerçek değildir.*
 
 > Yalnızca size ait veya kullanma izniniz olan fotoğrafları kullanın. Gerçek kişileri yer almadıkları durumlarda göstermeyin. Videoların yapay zekâyla üretildiğini belirtin. Fotoğraflar ve açıklamalar ngrok üzerinden Colab oturumunuza iletilir.
 
