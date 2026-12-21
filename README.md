@@ -34,14 +34,14 @@ Pick a photo on your phone, describe the motion and get a short MP4. The Turkish
 | VIDEO_API_KEY | Optional for the web app. Set a random key of at least 32 characters for API clients. |
 | HF_TOKEN | Optional [Hugging Face token](https://huggingface.co/settings/tokens) for faster downloads |
 
-4. Select **Run all** with STOP disabled. Step 4 downloads the model and prints progress. Step 8 renders a 3-second 480p test video. Step 9 opens HTTPS and displays a QR code. Keep the runtime connected.
+4. Select **Run all** with STOP disabled. Step 4 downloads the model and prints progress. Step 8 opens HTTPS and displays a QR code. Keep the runtime connected.
 5. Scan the code and sign in. Choose a photo, describe the motion, pick 3, 5 or 8 seconds, 480p or 720p and the shape (16:9 landscape, 9:16 portrait or as in the photo), then confirm permission. The page shows progress and the remaining time. If you reload the page or switch back to the tab, it continues following the job. Closing the tab loses the progress view, but the job keeps running on the server.
 
 Describe motion and camera movement rather than the scene, for example "The camera slowly pushes in while her hair moves in the wind." The model was trained mainly with English and Chinese prompts.
 
 ## Session controls
 
-Run `studio_status()` for job counters and GPU memory and `logs()` for the server log. To close the tunnel and server and free the GPU, run `stop_studio()` or set `STOP = True` and run only step 11. The weights stay on disk, so steps 7–9 restart the studio without downloading again. Reset STOP before Run all. Clear outputs, including the test video and the QR code, before sharing the notebook.
+Run `studio_status()` for job counters and GPU memory and `logs()` for the server log. To close the tunnel and server and free the GPU, run `stop_studio()` or set `STOP = True` and run only step 10. The weights stay on disk, so steps 7–8 restart the studio without downloading again. Reset STOP before Run all. Clear outputs, including the QR code, before sharing the notebook.
 
 ## API
 

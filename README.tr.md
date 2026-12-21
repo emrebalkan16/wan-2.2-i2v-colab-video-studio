@@ -34,14 +34,14 @@ Telefonunuzdan bir fotoğraf seçin, hareketi anlatın ve kısa bir MP4 video al
 | VIDEO_API_KEY | Web arayüzünde isteğe bağlı. API istemcileri için en az 32 karakterlik rastgele anahtar belirleyin. |
 | HF_TOKEN | Daha hızlı indirme için isteğe bağlı [Hugging Face anahtarı](https://huggingface.co/settings/tokens) |
 
-4. STOP kapalıyken **Tümünü çalıştır** seçeneğini kullanın. 4. adım modeli indirir ve ilerlemeyi yazdırır. 8. adım 480p, 3 saniyelik bir deneme videosu üretir. 9. adım HTTPS tünelini açıp QR kodunu gösterir. Oturumu açık tutun.
+4. STOP kapalıyken **Tümünü çalıştır** seçeneğini kullanın. 4. adım modeli indirir ve ilerlemeyi yazdırır. 8. adım HTTPS tünelini açıp QR kodunu gösterir. Oturumu açık tutun.
 5. QR kodunu tarayıp giriş yapın. Fotoğraf seçin, hareketi anlatın, 3, 5 veya 8 saniye, 480p veya 720p ve oranı (16:9 yatay, 9:16 dikey veya fotoğraftaki gibi) seçip izni onaylayın. Sayfa ilerlemeyi ve kalan süreyi gösterir. Sayfayı yenilerseniz veya sekmeye geri dönerseniz iş takibi devam eder. Sekmeyi kapatırsanız ilerleme ekranı kaybolur ama iş sunucuda çalışmaya devam eder.
 
 Sahneyi değil hareketi ve kamerayı anlatın. Örnek: "The camera slowly pushes in while her hair moves in the wind." Model ağırlıklı olarak İngilizce ve Çince açıklamalarla eğitilmiştir.
 
 ## Oturumu yönetme
 
-İş sayaçları ve GPU belleği için `studio_status()`, sunucu günlüğü için `logs()` çalıştırın. Tüneli ve sunucuyu kapatıp GPU'yu boşaltmak için `stop_studio()` çağırın veya `STOP = True` yapıp yalnızca 11. adımı çalıştırın. Ağırlıklar diskte kalır, 7–9. adımlar stüdyoyu yeniden indirmeden başlatır. Tümünü çalıştırmadan önce STOP değerini False yapın. Notebook'u paylaşmadan önce deneme videosu ve QR kodu dahil çıktıları temizleyin.
+İş sayaçları ve GPU belleği için `studio_status()`, sunucu günlüğü için `logs()` çalıştırın. Tüneli ve sunucuyu kapatıp GPU'yu boşaltmak için `stop_studio()` çağırın veya `STOP = True` yapıp yalnızca 10. adımı çalıştırın. Ağırlıklar diskte kalır, 7–8. adımlar stüdyoyu yeniden indirmeden başlatır. Tümünü çalıştırmadan önce STOP değerini False yapın. Notebook'u paylaşmadan önce QR kodu dahil çıktıları temizleyin.
 
 ## API
 
